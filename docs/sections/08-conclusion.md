@@ -1,6 +1,6 @@
 ## Conclusion
 
-Recorded sales understate grocery demand, and they do it most on the busy days that matter most for ordering. In FreshRetailNet-50K, stockouts hide about 21% of demand, and 81% of that loss sits on days that still show sales, invisible to any daily rule. Filling the empty-shelf hours with a LightGBM plus bidirectional LSTM estimate and forecasting on the corrected history improves every model we tried in every one of five test weeks, removes most of the under-forecasting, and cuts the cost of lost sales plus spoilage by about 14% in an ordering simulation. A zero-shot foundation model, Chronos-2, was the best forecaster throughout, and the result held on a second retailer.
+Recorded sales understate grocery demand, and they do it most on the busy days that matter most for ordering. In FreshRetailNet-50K, true demand runs about 21% above recorded sales, and 81% of that loss sits on days that still show sales, invisible to any daily rule. Filling the empty-shelf hours with a LightGBM plus bidirectional LSTM estimate and forecasting on the corrected history improves every model we tried in every one of five test weeks, removes most of the under-forecasting, and cuts the cost of lost sales plus spoilage by about 14% in an ordering simulation. A zero-shot foundation model, Chronos-2, was the best forecaster throughout, and the result held on a second retailer.
 
 ## Lessons learned
 

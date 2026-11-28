@@ -34,7 +34,7 @@ test_days['end'] = np.minimum(test_days.start + rng.integers(2, 7, len(test_days
 
 Filling the real empty-shelf hours of our 2,000 products gives three headline numbers:
 
-- **Stockouts hide about 21% of demand.** True demand is 20.7% higher than recorded sales overall.
+- **True demand is about 21% higher than recorded sales** (20.7% across the 2,000 products).
 - **On stockout days, true demand is about 45% above recorded sales.**
 - **About 81% of missed demand happens on days that still show some sales**, so a daily zero-sales rule would never flag it. Stream 1 checked this headline with a different method (a day-adjusted average) and it changed by only 0.1 points.
 

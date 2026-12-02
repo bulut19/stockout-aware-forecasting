@@ -22,7 +22,7 @@ When a shelf runs empty, recorded sales stop counting demand. We estimate the de
 | `notebooks/` | One notebook per stream, in run order (see `notebooks/README.md`) |
 | `src/` | Shared data loader (`load_data.py`) and metrics (`metrics.py`) |
 | `results/tables/` | Result tables (CSV) for streams 3, 4 and 5 |
-| `results/findings/` | Written findings for streams 1, 3 and 4 |
+| `results/findings/` | Written findings for streams 1, 3, 4 and 5 |
 | `figures/` | Charts from every stream |
 | `presentation/` | Final slides and the charts made for them |
 | `reports/` | Project plan and setup / missed-demand findings |

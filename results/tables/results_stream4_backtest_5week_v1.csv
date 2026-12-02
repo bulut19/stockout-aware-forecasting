@@ -1,0 +1,9 @@
+model,version,observed_hours_wape,observed_hours_bias,lower_bound_wape,upper_bound_wape,weeks_corrected_wins,sign_test_p
+chronos2,raw,0.369,-0.162,0.303,0.411,,
+chronos2,corrected,0.339,-0.026,0.262,0.383,5 of 5,0.031
+lightgbm,raw,0.395,-0.192,0.327,0.434,,
+lightgbm,corrected,0.356,-0.039,0.278,0.397,5 of 5,0.031
+gru,raw,0.414,-0.221,0.347,0.452,,
+gru,corrected,0.371,-0.105,0.297,0.412,5 of 5,0.031
+seasonal_naive,raw,0.415,-0.116,0.344,0.452,,
+seasonal_naive,corrected,0.394,0.012,0.310,0.432,5 of 5,0.031

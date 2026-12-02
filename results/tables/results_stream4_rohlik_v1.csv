@@ -1,0 +1,13 @@
+period,model,version,wape,bias,wape_stockout_days
+test,chronos2,corrected,0.222,-0.059,0.230
+test,chronos2,raw,0.232,-0.091,0.288
+test,seasonal_naive,corrected,0.272,-0.015,0.264
+test,lightgbm,corrected,0.281,-0.044,0.257
+test,seasonal_naive,raw,0.282,-0.050,0.316
+test,lightgbm,raw,0.288,-0.084,0.291
+3-week average,chronos2,corrected,0.203,-0.053,0.208
+3-week average,chronos2,raw,0.213,-0.084,0.257
+3-week average,lightgbm,corrected,0.274,-0.026,0.231
+3-week average,seasonal_naive,corrected,0.278,0.016,0.278
+3-week average,lightgbm,raw,0.279,-0.062,0.260
+3-week average,seasonal_naive,raw,0.285,-0.024,0.313

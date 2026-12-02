@@ -1,6 +1,6 @@
 # Editing the blog
 
-The blog is live at https://bulut19.github.io/stockout-aware-forecasting/ and is built from the `docs/` folder of the `blog` branch. Any change saved here shows up on the site within a minute or two.
+The blog is live at https://bulut19.github.io/stockout-aware-forecasting/ and is built from the `docs/` folder of the `main` branch. Any change saved here shows up on the site within a minute or two.
 
 ## Change the text of a section
 
@@ -18,7 +18,7 @@ Each tab is one Markdown file in `docs/sections/`:
 | Conclusion | `08-conclusion.md` |
 | References | `09-references.md` |
 
-Easiest way: open the section on the site, click **edit this section on GitHub** at the bottom, make the change, then click **Commit changes** (commit directly to the `blog` branch).
+Easiest way: open the section on the site, click **edit this section on GitHub** at the bottom, make the change, then click **Commit changes** (commit directly to the `main` branch).
 
 Markdown basics: `## Heading`, `**bold**`, `*italic*`, `- bullet`, `[link text](https://...)`, tables with `|` columns.
 

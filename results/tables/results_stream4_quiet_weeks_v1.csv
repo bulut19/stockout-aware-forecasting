@@ -1,0 +1,6 @@
+week,stockout_day_share,instock_days_vs_same_week,instock_days_vs_prior_4_weeks,week_demand_vs_prior_4_weeks
+W1 May 15-21,0.398,-0.090,-0.136,0.011
+W2 May 22-28,0.399,-0.076,-0.110,0.008
+W3 May 29-Jun 4,0.370,-0.078,-0.126,-0.014
+W4 Jun 5-11,0.408,-0.093,-0.133,0.007
+Test Jun 26-Jul 2,0.408,-0.071,0.019,0.131

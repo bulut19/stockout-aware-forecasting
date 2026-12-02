@@ -1,0 +1,11 @@
+model,version,valid_wape,test_wape,note
+chronos2,raw,0.360,0.332,zero-shot
+chronos2,corrected,0.342,0.316,zero-shot
+chronos2_covariates,corrected,0.346,0.309,zero-shot with discount/holiday/activity/weather
+timesfm3,raw,0.360,0.331,zero-shot
+timesfm3,corrected,0.346,0.317,zero-shot
+chronos2_lora,raw,0.353,0.324,LoRA fine-tuned 1000 steps on GPU
+chronos2_lora,corrected,0.339,0.314,LoRA fine-tuned 1000 steps on GPU
+gru,raw,0.366,0.363,global GRU with category embedding
+gru,corrected,0.353,0.345,global GRU with category embedding
+gru,censored,0.348,0.336,raw sales with one-sided loss on stockout days

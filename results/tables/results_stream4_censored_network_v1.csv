@@ -1,0 +1,6 @@
+model,training_data,products_trained,observed_hours_wape_5week
+gru,raw sales,2000,0.414
+gru,raw sales,50000,0.444
+gru,censored loss on raw sales,2000,0.391
+gru,censored loss on raw sales,50000,0.385
+gru,corrected demand,2000,0.371

@@ -1,5 +1,47 @@
 # Stockout-Aware Demand Forecasting for Grocery Retail
-MIS 382N term project. Data: [FreshRetailNet-50K](https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K) (Dingdong-Inc, CC BY 4.0).
+
+MIS 382N Advanced Machine Learning (UT Austin, Fall 2026) term project by Yash Shrivastava, John Young, Hemanth Katragadda, Danny Rashid and Melisa Bulut.
+
+**Blog:** [bulut19.github.io/stockout-aware-forecasting](https://bulut19.github.io/stockout-aware-forecasting/) · **Data:** [FreshRetailNet-50K](https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K) (Dingdong-Inc, CC BY 4.0) and the [Rohlik Sales Forecasting Challenge V2](https://www.kaggle.com/competitions/rohlik-sales-forecasting-challenge-v2)
+
+When a shelf runs empty, recorded sales stop counting demand. We estimate the demand stockouts hide, retrain forecasts on corrected demand, check how forecasts should be scored when demand is hidden, and measure the value in an ordering simulation.
+
+## Key results
+
+- True demand is about **21% above recorded sales**, and **81%** of missed demand falls on days that still show sales.
+- Correcting demand improves **every model in all 5 test weeks** (sign test p = 0.031), and cuts under-forecasting from 12 to 22% to a few percent.
+- Scoring only stockout-free days is **biased against correction**; a semi-synthetic test with known demand confirms it, and our every-day scores with lower and upper bounds pick the right forecast.
+- **Zero-shot Chronos-2 on corrected demand** is the best setup: 14% better than LightGBM on raw sales, 8% better than TFT (the benchmark paper's best model) in the same setup.
+- Ordering the 30th percentile of corrected forecasts cuts **lost sales plus spoilage by about 14%**.
+- The direction holds at a second retailer (Rohlik).
+
+## Repository layout
+
+| Folder | Contents |
+|---|---|
+| `notebooks/` | One notebook per stream, in run order (see `notebooks/README.md`) |
+| `src/` | Shared data loader (`load_data.py`) and metrics (`metrics.py`) |
+| `results/tables/` | Result tables (CSV) for streams 3, 4 and 5 |
+| `results/findings/` | Written findings for streams 1, 3 and 4 |
+| `figures/` | Charts from every stream |
+| `presentation/` | Final slides and the charts made for them |
+| `reports/` | Project plan and setup / missed-demand findings |
+| `docs/` | The blog website (GitHub Pages); see `docs/EDITING.md` |
+
+## Streams
+
+| Stream | Owner | Question | Notebook |
+|---|---|---|---|
+| Setup + missed demand | Melisa | How much demand do stockouts hide? | `stream1_setup_eda.ipynb`, `missed_demand.ipynb` |
+| 1. Daily vs. hourly | Hemanth | How much does a daily view miss? Which gap-filler and loss? | `stream1_daily_vs_hourly.ipynb` |
+| 2. Forecasting | John | Does correction help trained models (naive, LightGBM, TFT)? | `stream2_forecasting.ipynb`, `stream2_tft.ipynb` |
+| 3. Second retailer | Yash | Does it hold on Rohlik? | `stream3_second_retailer.ipynb` |
+| 4. Foundation models | Melisa | Do pretrained models help, and how should forecasts be scored? | `stream4_foundation_models.ipynb` |
+| 5. Ordering simulation | Danny | What is it worth in dollars? | `stream5_ordering_simulation.ipynb` |
+
+## Reused code and pretrained models
+
+Chronos-2 (`amazon/chronos-2`, `chronos-forecasting`), TimesFM-3 (`google/timesfm-3.0-pytorch`, `timesfm`), TFT (`pytorch-forecasting`), LightGBM and PyTorch. Everything else (pipeline, missed-demand filler, backtest, fair scoring, semi-synthetic test, censored loss, simulation) was written by the team, with AI coding assistance as described on the blog's References tab.
 
 ## Getting started (each person, once)
 1. Create a GitHub fine-grained token for this repo (Contents: read and write).
@@ -41,4 +83,4 @@ Never train on validation or test dates.
 - **Only edit your own notebooks.** Ask before changing files in `src/`.
 - Sales in the 2 hours before a stockout run **1.79x** normal, so a plain historical average underestimates missed demand (relevant for Stream 2).
 - List any pretrained model or borrowed code you use, for the report's disclosure section.
-- - **Corrected demand v1:** empty-shelf hours are filled with the average of a LightGBM and an LSTM model (62% error, no bias on the masking test). Stockouts hide about 21% of demand; on stockout days, true demand is about 45% above recorded sales. Details in `notebooks/missed_demand.ipynb`.
+- **Corrected demand v1:** empty-shelf hours are filled with the average of a LightGBM and an LSTM model (62% error, no bias on the masking test). True demand is about 21% above recorded sales; on stockout days, true demand is about 45% above recorded sales. Details in `notebooks/missed_demand.ipynb`.

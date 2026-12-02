@@ -28,4 +28,4 @@ As the course policy requires, these components come from outside the team:
 
 Everything else, including the data pipeline, missed-demand masking test and fillers, forecasting setup, rolling backtest, fair scoring and error bounds, semi-synthetic test, censored loss and ordering simulation, was written by the team.
 
-**AI assistance.** *(Each stream owner should confirm this paragraph before submission.)* We used AI coding assistants (Anthropic's Claude) to help write and debug parts of the code, notebooks and this write-up. The research question, stream design, modeling decisions and interpretation of results are the team's own, and every result reported here was run and checked by team members in our notebooks.
+**AI assistance.** We used AI coding assistants (Anthropic's Claude) to help write and debug parts of the code, notebooks and this write-up. The research question, stream design, modeling decisions and interpretation of results are the team's own, and every result reported here was run and checked by team members in our notebooks.
